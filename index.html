@@ -866,7 +866,7 @@ CTRL.demo={async enter(){if(this.built)return;this.built=1;const self=this;
   const n=+byId("dRes").value,p=prepare(this.inputFull,n);const dc=byId("dCv");drawRGB(dc,p);byId("dQ").classList.add("hide");this.status("pronto · clique em transformar");},
  saveSecret(){try{const c=document.createElement("canvas");drawRGB(c,this.secret);localStorage.setItem("pixelmorph_alvo",c.toDataURL("image/png"));}catch(e){}byId("secretDot").classList.add("ok");},
  // alvo: 1) Shift+P nesta sessão  2) professor.jpg/.png na mesma pasta (GitHub Pages)  3) último Shift+P salvo  4) astronauta
- async loadSecret(){for(const f of ["professor.jpg","professor.jpeg","professor.png","professor.webp"]){try{this.secret=prepare(await loadImg(f),320);this.src=f;break;}catch(e){}}
+ async loadSecret(){for(const f of ["bruno.jpeg","professor.jpeg","professor.png","professor.webp"]){try{this.secret=prepare(await loadImg(f),320);this.src=f;break;}catch(e){}}
   if(!this.secret){try{const u=localStorage.getItem("pixelmorph_alvo");if(u){this.secret=await loadImg(u);this.src="local";}}catch(e){}}
   byId("secretDot").classList.toggle("ok",!!this.secret);byId("secretDot").title=this.src||"";},
  async run(){if(!this.inputFull){this.status("escolha uma imagem primeiro");return;}if(this.busy)return;this.busy=1;
